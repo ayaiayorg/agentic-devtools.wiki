@@ -1,0 +1,1 @@
+[Safety API Keys](https://platform.safetycli.com/organization/apikeys) used to create SAFETY_API_KEY in the [Actions secrets and variables](https://github.com/ayaiayorg/agentic-devtools/settings/secrets/actions) page of this repo.
