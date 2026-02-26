@@ -25,13 +25,12 @@ In this case the **Implement All Suggestions** button either doesn't appear or o
 
 ---
 
-## Phase 1: Fix existing PR check failures (run once before evaluating suggestions)
+## Phase 1: Fix all failing PR checks (run once before evaluating suggestions)
 
 Check the status of all CI/PR checks (build, lint, test, type-check, etc.) on this pull request.
 
-- If any checks are currently failing, examine the failure logs and identify the root cause.
-- Fix each failure that is attributable to this PR's changes. Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`) — fix the actual problem.
-- If a failure predates this PR (i.e., it also fails on the base branch), note it in your reply but do not attempt to fix it.
+- If any checks are failing, examine the failure logs, identify the root cause, and fix it — regardless of whether the failure was introduced by this PR or predates it. Failing checks block merge and must be resolved.
+- Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`) — fix the actual problem.
 - If a fix requires changes that conflict with a suggestion you surface later, flag the conflict when you reach that suggestion.
 - Commit these fixes before moving on. This ensures the PR is in a clean, passing state as your baseline.
 
@@ -74,9 +73,8 @@ If an implemented suggestion reveals a pattern that future contributors (human o
 
 Check the CI/PR checks one more time.
 
-- If any checks are now failing, determine whether the failure was introduced by your changes in this pass.
-- If yes, fix the root cause before finishing.
-- If the failure is unrelated to your changes (e.g., a flaky test, an infrastructure issue), note it in your reply but do not attempt to fix it.
+- If any checks are now failing, fix the root cause before finishing.
+- Continue iterating until all checks pass.
 
 ---
 
@@ -108,6 +106,7 @@ After all phases are complete, provide a summary in this format:
 | All suggestions visible, **Implement All Suggestions** button available | [Customizing Copilot Apply Changes Comment](Customizing-Copilot-Apply-Changes-Comment) |
 | Some or all suggestions suppressed due to low confidence | **This page** (quote the review thread + paste prompt above) |
 | Mix of visible and suppressed suggestions | Use the standard prompt for visible suggestions first, then this prompt for the suppressed ones |
+| Only PR checks are failing, no review suggestions to process | [Fixing Failing PR Checks with Copilot](Fixing-Failing-PR-Checks-with-Copilot) |
 
 ---
 
