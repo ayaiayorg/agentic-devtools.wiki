@@ -25,10 +25,19 @@ In this case the **Implement All Suggestions** button either doesn't appear or o
 ```
 @copilot Re-examine the pull request changes covered by the review thread quoted above. Copilot's original review suppressed some comments due to low confidence. I want you to surface and evaluate ALL potential suggestions — including those that were suppressed.
 
-## 1. Understand before acting
+## 1. Fix existing PR check failures
+Before evaluating any suggestions, check the status of all CI/PR checks (build, lint, test, type-check, etc.) on this pull request.
+
+- If any checks are currently failing, examine the failure logs and identify the root cause.
+- Fix each failure that is attributable to this PR's changes. Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`) — fix the actual problem.
+- If a failure predates this PR (i.e., it also fails on the base branch), note it in your reply but do not attempt to fix it.
+- If a fix requires changes that conflict with a suggestion later in this thread, flag the conflict when you reach that suggestion.
+- Commit these fixes before moving on to the suggestion evaluation steps below. This ensures the PR is in a clean, passing state as your baseline.
+
+## 2. Understand before acting
 Read the surrounding code context thoroughly. Understand the author's intent, the module's conventions, and how the code fits into the broader architecture.
 
-## 2. Generate and evaluate suggestions
+## 3. Generate and evaluate suggestions
 Review every file in the PR diff covered by this review thread. For each potential improvement you identify — whether it was originally suppressed or not — determine which category applies:
 
 **Suggest and implement** — the change fixes a genuine bug, improves correctness, strengthens type safety, or meaningfully improves readability/maintainability without introducing risk. Make the change.
@@ -37,10 +46,10 @@ Review every file in the PR diff covered by this review thread. For each potenti
 
 **Skip** — the observation is too speculative, purely cosmetic, or would not meaningfully improve the code. Do not mention it.
 
-## 3. Scope guard
+## 4. Scope guard
 Limit your review to the files and changes in this PR. If you notice an unrelated issue, mention it briefly but do not fix it.
 
-## 4. Confidence transparency
+## 5. Confidence transparency
 For each suggestion you surface, indicate your confidence level:
 - 🟢 **High** — clear bug, type error, or correctness issue
 - 🟡 **Medium** — likely improvement but context-dependent
@@ -48,14 +57,24 @@ For each suggestion you surface, indicate your confidence level:
 
 This helps the author prioritize which suggestions to act on.
 
-## 5. Verification
+## 6. Verification
 For every change you make, confirm the edit doesn't break surrounding code. If the change is non-trivial, add or update tests to cover the new behavior.
 
-## 6. Documentation
+## 7. Documentation
 If an implemented suggestion reveals a pattern that future contributors (human or AI) are likely to get wrong, add a clarifying inline comment near the changed code. For broader documentation updates, note them but do not implement them in this pass.
 
-## 7. Summarize your findings
+## 8. Re-verify PR checks
+After all changes from the steps above are complete, check the CI/PR checks one more time.
+
+- If any checks are now failing, determine whether the failure was introduced by your changes in this pass.
+- If yes, fix the root cause before finishing.
+- If the failure is unrelated to your changes (e.g., a flaky test, an infrastructure issue), note it in your reply but do not attempt to fix it.
+
+## 9. Summarize your findings
 After evaluating all files, provide a summary in this format:
+
+### PR check fixes
+- **File** — Description of what was failing and what was fixed
 
 ### Changes made
 - **File** — Brief description of change (🟢 High confidence)
