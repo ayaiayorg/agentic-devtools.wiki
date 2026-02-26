@@ -25,11 +25,13 @@ In this case the **Implement All Suggestions** button either doesn't appear or o
 
 ---
 
-## Phase 1: Fix all failing PR checks (run once before evaluating suggestions)
+## Phase 1: Fix ALL failing PR checks (run once before evaluating suggestions)
 
 Check the status of all CI/PR checks (build, lint, test, type-check, etc.) on this pull request.
 
-- If any checks are failing, examine the failure logs, identify the root cause, and fix it — regardless of whether the failure was introduced by this PR or predates it. Failing checks block merge and must be resolved.
+**CRITICAL: Fix EVERY failing check. It does not matter whether the failure was introduced by this PR, by a previous commit on main, or by anyone else. Failing checks block merge. All of them must be fixed. DO NOT skip a fix because you determined it is "pre-existing" or "not attributable to this PR." If it is red, fix it.**
+
+- Examine the failure logs, identify the root cause, and fix it.
 - Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`) — fix the actual problem.
 - If a fix requires changes that conflict with a suggestion you surface later, flag the conflict when you reach that suggestion.
 - Commit these fixes before moving on. This ensures the PR is in a clean, passing state as your baseline.
@@ -73,7 +75,7 @@ If an implemented suggestion reveals a pattern that future contributors (human o
 
 Check the CI/PR checks one more time.
 
-- If any checks are now failing, fix the root cause before finishing.
+- If any checks are failing, fix them. No exceptions — same rule as Phase 1.
 - Continue iterating until all checks pass.
 
 ---
