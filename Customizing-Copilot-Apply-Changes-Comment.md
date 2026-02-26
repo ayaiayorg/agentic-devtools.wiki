@@ -17,11 +17,13 @@ We prefer to replace that default comment with a more rigorous evaluation prompt
 
 ---
 
-## Phase 1: Fix all failing PR checks (run once before evaluating suggestions)
+## Phase 1: Fix ALL failing PR checks (run once before evaluating suggestions)
 
 Check the status of all CI/PR checks (build, lint, test, type-check, etc.) on this pull request.
 
-- If any checks are failing, examine the failure logs, identify the root cause, and fix it — regardless of whether the failure was introduced by this PR or predates it. Failing checks block merge and must be resolved.
+**CRITICAL: Fix EVERY failing check. It does not matter whether the failure was introduced by this PR, by a previous commit on main, or by anyone else. Failing checks block merge. All of them must be fixed. DO NOT skip a fix because you determined it is "pre-existing" or "not attributable to this PR." If it is red, fix it.**
+
+- Examine the failure logs, identify the root cause, and fix it.
 - Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`) — fix the actual problem.
 - If a fix requires changes that conflict with a suggestion later in this thread, flag the conflict when you reach that suggestion.
 - Commit these fixes before moving on. This ensures the PR is in a clean, passing state as your baseline.
@@ -66,7 +68,7 @@ Each comment must receive a reply in one of these formats:
 
 Check the CI/PR checks one more time.
 
-- If any checks are now failing, fix the root cause before finishing.
+- If any checks are failing, fix them. No exceptions — same rule as Phase 1.
 - Continue iterating until all checks pass.
 
 ---
@@ -81,12 +83,12 @@ Check the CI/PR checks one more time.
 | Default behavior | Customized behavior |
 |-----------------|---------------------|
 | Copilot applies all suggestions without evaluation | Each suggestion is individually evaluated against three categories |
-| No pre-work on failing checks | All failing PR checks are fixed first to establish a clean baseline (Phase 1) |
+| No pre-work on failing checks | ALL failing PR checks are fixed first — regardless of origin (Phase 1) |
 | No conflict detection between suggestions | Cross-suggestion conflicts are flagged before implementation |
 | No scope boundary | Changes are limited to what was suggested — no tangents |
 | No reply structure | Every comment receives a structured reply with rationale |
 | Silent implementation | Documentation gaps are surfaced via inline comments |
-| No post-implementation verification | PR checks are re-verified and fixed until passing (Phase 3) |
+| No post-implementation verification | PR checks are re-verified and fixed until all pass (Phase 3) |
 
 ---
 
