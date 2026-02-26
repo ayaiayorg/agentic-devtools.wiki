@@ -17,10 +17,19 @@ We prefer to replace that default comment with a more rigorous evaluation prompt
 ```
 @copilot For each comment in [this thread](https://github.com/ayaiayorg/agentic-devtools/pull/012#pullrequestreview-0123456789), follow this evaluation process:
 
-## 1. Understand before acting
+## 1. Fix existing PR check failures
+Before evaluating any suggestions, check the status of all CI/PR checks (build, lint, test, type-check, etc.) on this pull request.
+
+- If any checks are currently failing, examine the failure logs and identify the root cause.
+- Fix each failure that is attributable to this PR's changes. Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`) — fix the actual problem.
+- If a failure predates this PR (i.e., it also fails on the base branch), note it in your reply but do not attempt to fix it.
+- If a fix requires changes that conflict with a suggestion later in this thread, flag the conflict when you reach that suggestion.
+- Commit these fixes before moving on to the suggestion evaluation steps below. This ensures the PR is in a clean, passing state as your baseline.
+
+## 2. Understand before acting
 Read the surrounding code context thoroughly before evaluating any suggestion. Understand the author's intent, the module's conventions, and how the code fits into the broader architecture.
 
-## 2. Per-comment evaluation
+## 3. Per-comment evaluation
 Before implementing any individual change, check whether it conflicts with or duplicates another suggestion in the thread. Flag any conflicts in your replies.
 
 For each comment, determine which category applies:
@@ -31,16 +40,23 @@ For each comment, determine which category applies:
 
 **Reject with rationale** — the suggestion is subjective, would reduce clarity, conflicts with established codebase conventions, introduces unnecessary complexity, or is factually incorrect. Do NOT make the change.
 
-## 3. Scope guard
+## 4. Scope guard
 Do not make changes beyond what is suggested in the thread. If you notice an unrelated issue, mention it in a reply but do not fix it.
 
-## 4. Verification
+## 5. Verification
 For every change made, confirm the edit doesn't break surrounding code. If the change is non-trivial, add or update tests to cover the new behavior.
 
-## 5. Documentation
+## 6. Documentation
 If an accepted suggestion reveals a pattern that future contributors (human or AI) are likely to get wrong, add a clarifying inline comment near the changed code. For broader documentation updates, note them in your reply but do not implement them in this pass.
 
-## 6. Reply to every comment
+## 7. Re-verify PR checks
+After all changes from the steps above are complete, check the CI/PR checks one more time.
+
+- If any checks are now failing, determine whether the failure was introduced by your changes in this pass.
+- If yes, fix the root cause before finishing.
+- If the failure is unrelated to your changes (e.g., a flaky test, an infrastructure issue), note it in your reply but do not attempt to fix it.
+
+## 8. Reply to every comment
 Each comment must receive a reply in one of these formats:
 
 - **Implemented**: Brief description of what changed and why.
@@ -57,13 +73,16 @@ Each comment must receive a reply in one of these formats:
 | Default behavior | Customized behavior |
 |-----------------|---------------------|
 | Copilot applies all suggestions without evaluation | Each suggestion is individually evaluated against three categories |
+| No pre-work on failing checks | Failing PR checks are fixed first to establish a clean baseline |
 | No conflict detection between suggestions | Cross-suggestion conflicts are flagged before implementation |
 | No scope boundary | Changes are limited to what was suggested — no tangents |
 | No reply structure | Every comment receives a structured reply with rationale |
 | Silent implementation | Documentation gaps are surfaced via inline comments |
+| No post-implementation verification | PR checks are re-verified after all changes are applied |
 
 ---
 
 ## Related
 
 - [`/agdt.apply-pr-suggestions.initiate`](https://github.com/ayaiayorg/agentic-devtools/blob/main/docs/copilot-commands.md) — the CLI/agent equivalent for applying PR review suggestions programmatically
+- [Handling Suppressed Copilot Review Comments](Handling-Suppressed-Copilot-Review-Comments) — for when Copilot suppresses suggestions due to low confidence
