@@ -17,13 +17,12 @@ We prefer to replace that default comment with a more rigorous evaluation prompt
 
 ---
 
-## Phase 1: Fix existing PR check failures (run once before evaluating suggestions)
+## Phase 1: Fix all failing PR checks (run once before evaluating suggestions)
 
 Check the status of all CI/PR checks (build, lint, test, type-check, etc.) on this pull request.
 
-- If any checks are currently failing, examine the failure logs and identify the root cause.
-- Fix each failure that is attributable to this PR's changes. Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`) — fix the actual problem.
-- If a failure predates this PR (i.e., it also fails on the base branch), note it in your reply but do not attempt to fix it.
+- If any checks are failing, examine the failure logs, identify the root cause, and fix it — regardless of whether the failure was introduced by this PR or predates it. Failing checks block merge and must be resolved.
+- Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`) — fix the actual problem.
 - If a fix requires changes that conflict with a suggestion later in this thread, flag the conflict when you reach that suggestion.
 - Commit these fixes before moving on. This ensures the PR is in a clean, passing state as your baseline.
 
@@ -67,9 +66,8 @@ Each comment must receive a reply in one of these formats:
 
 Check the CI/PR checks one more time.
 
-- If any checks are now failing, determine whether the failure was introduced by your changes in this pass.
-- If yes, fix the root cause before finishing.
-- If the failure is unrelated to your changes (e.g., a flaky test, an infrastructure issue), note it in your reply but do not attempt to fix it.
+- If any checks are now failing, fix the root cause before finishing.
+- Continue iterating until all checks pass.
 
 ---
 
@@ -83,12 +81,12 @@ Check the CI/PR checks one more time.
 | Default behavior | Customized behavior |
 |-----------------|---------------------|
 | Copilot applies all suggestions without evaluation | Each suggestion is individually evaluated against three categories |
-| No pre-work on failing checks | Failing PR checks are fixed first to establish a clean baseline (Phase 1) |
+| No pre-work on failing checks | All failing PR checks are fixed first to establish a clean baseline (Phase 1) |
 | No conflict detection between suggestions | Cross-suggestion conflicts are flagged before implementation |
 | No scope boundary | Changes are limited to what was suggested — no tangents |
 | No reply structure | Every comment receives a structured reply with rationale |
 | Silent implementation | Documentation gaps are surfaced via inline comments |
-| No post-implementation verification | PR checks are re-verified after all changes are applied (Phase 3) |
+| No post-implementation verification | PR checks are re-verified and fixed until passing (Phase 3) |
 
 ---
 
@@ -96,3 +94,4 @@ Check the CI/PR checks one more time.
 
 - [`/agdt.apply-pr-suggestions.initiate`](https://github.com/ayaiayorg/agentic-devtools/blob/main/docs/copilot-commands.md) — the CLI/agent equivalent for applying PR review suggestions programmatically
 - [Handling Suppressed Copilot Review Comments](Handling-Suppressed-Copilot-Review-Comments) — for when Copilot suppresses suggestions due to low confidence
+- [Fixing Failing PR Checks with Copilot](Fixing-Failing-PR-Checks-with-Copilot) — for when you just need Copilot to fix failing checks without any review suggestions
