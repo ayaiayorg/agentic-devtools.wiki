@@ -23,7 +23,9 @@ Post the prompt below as a new comment on the PR. No quote-reply or thread link 
 ## The Prompt (ready to copy)
 
 ```
-@copilot One or more CI/PR checks on this pull request are failing. Diagnose and fix all of them following the process below.
+@copilot One or more CI/PR checks on this pull request are failing. Diagnose and fix ALL of them following the process below.
+
+**CRITICAL: Fix EVERY failing check. It does not matter whether the failure was introduced by this PR, by a previous commit on main, or by anyone else. Failing checks block merge. All of them must be fixed. DO NOT skip a fix because you determined it is "pre-existing" or "not attributable to this PR." If it is red, fix it.**
 
 ---
 
@@ -35,6 +37,7 @@ For each failing check, trace the failure back to its root cause. Do not guess �
 
 - If multiple failures share the same root cause, group them together.
 - If failures are independent, diagnose each one separately.
+- Do NOT waste time determining whether the failure was introduced by this PR or not. That is irrelevant. Every red check must turn green.
 
 ## 3. Fix each failure
 For each root cause, apply the correct fix:
@@ -43,6 +46,7 @@ For each root cause, apply the correct fix:
 - If a fix requires changing test expectations, verify that the new expectations are correct — do not just make the test match the current (possibly broken) behavior.
 - If a fix is ambiguous or involves an architectural decision, describe the options and your recommendation, then implement the least risky option. Note the decision in your reply so the author can review it.
 - Keep fixes minimal and focused. Do not refactor or improve code beyond what is needed to make the check pass.
+- If files that need fixing are not part of this PR's diff, fix them anyway. Failing checks must be resolved regardless of which files are involved.
 
 ## 4. Verify the fixes
 After applying all fixes, confirm that:
@@ -62,9 +66,10 @@ Provide a summary in this format:
 |-------|-----------|-----|---------------|
 | (check name) | (brief root cause) | (what you did) | (list of files) |
 
-### Notes for the author
-- Any decisions you made that the author should review
-- Any pre-existing issues you noticed but did not fix (because they are unrelated to the failing checks)
+### Decisions for author review
+- Any ambiguous fixes where you chose between options — describe what you chose and why
+
+### Notes
 - Any flaky or intermittent failures that may need a re-run rather than a code fix
 ```
 
@@ -75,6 +80,7 @@ Provide a summary in this format:
 - **Multiple failing checks with different root causes?** Copilot will group and address them. You don't need to run this prompt once per check.
 - **Flaky tests?** If a failure is intermittent and not reproducible from the code, Copilot will flag it in the summary. You may just need to re-run the check.
 - **Checks still failing after Copilot's fixes?** Post the prompt again — Copilot will see the updated failure logs from the new commit and iterate.
+- **Failures in files not in this PR?** That's expected and handled. The prompt explicitly tells Copilot to fix files outside the PR diff if needed.
 
 ---
 
