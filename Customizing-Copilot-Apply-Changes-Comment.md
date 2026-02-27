@@ -1,19 +1,37 @@
 After [Copilot Pull Request Review](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review) generates suggestions, you can click the **Implement All Suggestions** button, which generates a comment like this:
 
 ```
-@copilot apply changes based on the comments in this thread
+@copilot apply changes based on the comments in [this thread](https://github.com/ayaiayorg/agentic-devtools/pull/012#pullrequestreview-0123456789)
 ```
 
-We prefer to replace that default comment with a more rigorous evaluation prompt. Copy the complete template below, keeping the thread link that GitHub auto-generates.
+We prefer to replace that default comment with a more rigorous evaluation prompt. The steps below explain how.
+
+---
+
+## How to Use
+
+1. Click **Implement All Suggestions** on a Copilot PR review. GitHub opens a comment box pre-filled with:
+
+   ```
+   @copilot apply changes based on the comments in [this thread](<actual-link-to-your-review>)
+   ```
+
+   > **If this auto-generated text ever changes**, this wiki page needs updating — the template below assumes it exists exactly as shown above.
+
+2. Place your cursor at the end of that auto-generated line.
+3. Copy **everything** from the template below and paste it immediately after the auto-generated line.
+4. Submit the comment.
+
+The result will be the auto-generated `@copilot apply changes based on the comments in [this thread](...)` line followed by the full evaluation process below.
 
 ---
 
 ## The Customized Comment (ready to copy)
 
-> **Usage:** Copy everything below. The `[this thread](...)` link is a placeholder — keep the actual link GitHub inserts when you click **Implement All Suggestions**.
+> **Usage:** Copy everything in the code block below and paste it directly after the auto-generated `@copilot apply changes based on the comments in [this thread](...)` line. Do **not** copy that first line — GitHub already inserted it for you.
 
 ```
-@copilot Apply changes based on the comments in [this thread](https://github.com/ayaiayorg/agentic-devtools/pull/012#pullrequestreview-0123456789), following the full process described below.
+, following the full process described below.
 
 ---
 
@@ -78,6 +96,23 @@ Check the CI/PR checks one more time.
 
 ---
 
+## What the Final Comment Looks Like
+
+After pasting, the full comment in the GitHub text box should read as one continuous block:
+
+```
+@copilot apply changes based on the comments in [this thread](<actual-link>), following the full process described below.
+
+---
+
+## Phase 1: Fix ALL failing PR checks (run once before evaluating suggestions)
+...
+```
+
+The auto-generated line flows directly into `, following the full process described below.` — forming one complete sentence.
+
+---
+
 ## What Changed from the Default
 
 | Default behavior | Customized behavior |
@@ -89,6 +124,18 @@ Check the CI/PR checks one more time.
 | No reply structure | Every comment receives a structured reply with rationale |
 | Silent implementation | Documentation gaps are surfaced via inline comments |
 | No post-implementation verification | PR checks are re-verified and fixed until all pass (Phase 3) |
+
+---
+
+## Expected Auto-Generated Comment (for change detection)
+
+As of February 2026, clicking **Implement All Suggestions** produces exactly:
+
+```
+@copilot apply changes based on the comments in [this thread](<review-url>)
+```
+
+If GitHub changes this auto-generated text, update the instructions above accordingly. The template assumes it can append `, following the full process described below.` directly to the end of that line.
 
 ---
 
