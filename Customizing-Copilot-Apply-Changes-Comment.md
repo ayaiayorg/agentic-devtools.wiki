@@ -1,4 +1,4 @@
-After [Copilot Pull Request Review](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review) generates suggestions, you can click the **Implement suggestion** or **Implement all suggestions** (depending on whether there is 1 or multiple suggestions) button (image examples below), which generates a comment like this:
+After [Copilot Pull Request Review](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review) generates suggestions, you can click the **Implement suggestion** or **Implement all suggestions** button (depending on whether there is one or multiple suggestions — see [image examples below](#implement-suggestion-or-implement-all-suggestions-button-image-examples)), which generates a comment like this:
 
 ```
 @copilot apply changes based on the comments in [this thread](https://github.com/ayaiayorg/agentic-devtools/pull/012#pullrequestreview-0123456789)
@@ -10,13 +10,13 @@ We prefer to replace that default comment with a more rigorous evaluation prompt
 
 ## How to Use
 
-1. Click **Implement All Suggestions** on a Copilot PR review. GitHub opens a comment box pre-filled with:
+1. Click **Implement suggestion** or **Implement all suggestions** on a Copilot PR review. GitHub opens a comment box pre-filled with:
 
    ```
    @copilot apply changes based on the comments in [this thread](<actual-link-to-your-review>)
    ```
 
-   > **If this auto-generated text ever changes**, this wiki page needs updating — the template below assumes it exists exactly as shown above.
+   > **If this auto-generated text ever changes**, this wiki page needs updating — the template below assumes it exists exactly as shown above. See [Expected Auto-Generated Comment](#expected-auto-generated-comment-for-change-detection) for the current baseline.
 
 2. Place your cursor at the end of that auto-generated line.
 3. Copy **everything** from the template below and paste it immediately after the auto-generated line.
@@ -115,9 +115,17 @@ The auto-generated line flows directly into `, following the full process descri
 
 ## **Implement suggestion** or **Implement all suggestions** Button Image Examples
 
-<img width="850" height="660" alt="image" src="https://github.com/user-attachments/assets/545f27d0-1a65-4c33-855a-8f71783c1b27" />
+> Click a thumbnail to view full size.
 
-<img width="826" height="659" alt="image" src="https://github.com/user-attachments/assets/4dda3f0a-3979-48c6-8cfa-6743c07672df" />
+<a href="https://github.com/user-attachments/assets/545f27d0-1a65-4c33-855a-8f71783c1b27">
+  <img width="400" alt="Implement suggestion button example — shown when a Copilot review has a single suggestion" src="https://github.com/user-attachments/assets/545f27d0-1a65-4c33-855a-8f71783c1b27" />
+</a>
+
+<a href="https://github.com/user-attachments/assets/4dda3f0a-3979-48c6-8cfa-6743c07672df">
+  <img width="400" alt="Implement all suggestions button example — shown when a Copilot review has multiple suggestions" src="https://github.com/user-attachments/assets/4dda3f0a-3979-48c6-8cfa-6743c07672df" />
+</a>
+
+---
 
 ## What Changed from the Default
 
@@ -135,7 +143,7 @@ The auto-generated line flows directly into `, following the full process descri
 
 ## Expected Auto-Generated Comment (for change detection)
 
-As of February 2026, clicking **Implement All Suggestions** produces exactly:
+As of February 2026, clicking **Implement suggestion** or **Implement all suggestions** produces exactly:
 
 ```
 @copilot apply changes based on the comments in [this thread](<review-url>)
