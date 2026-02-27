@@ -1,4 +1,4 @@
-After [Copilot Pull Request Review](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review) generates suggestions, you can click the **Implement All Suggestions** button, which generates a comment like this:
+After [Copilot Pull Request Review](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review) generates suggestions, you can click the **Implement suggestion** or **Implement all suggestions** (depending on whether there is 1 or multiple suggestions) button (image examples below), which generates a comment like this:
 
 ```
 @copilot apply changes based on the comments in [this thread](https://github.com/ayaiayorg/agentic-devtools/pull/012#pullrequestreview-0123456789)
@@ -112,6 +112,12 @@ After pasting, the full comment in the GitHub text box should read as one contin
 The auto-generated line flows directly into `, following the full process described below.` — forming one complete sentence.
 
 ---
+
+## **Implement suggestion** or **Implement all suggestions** Button Image Examples
+
+<img width="850" height="660" alt="image" src="https://github.com/user-attachments/assets/545f27d0-1a65-4c33-855a-8f71783c1b27" />
+
+<img width="826" height="659" alt="image" src="https://github.com/user-attachments/assets/4dda3f0a-3979-48c6-8cfa-6743c07672df" />
 
 ## What Changed from the Default
 
