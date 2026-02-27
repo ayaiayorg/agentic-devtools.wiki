@@ -115,15 +115,25 @@ The auto-generated line flows directly into `, following the full process descri
 
 ## **Implement suggestion** or **Implement all suggestions** Button Image Examples
 
-> Click a thumbnail to view full size.
+> Click a thumbnail to expand. Click again to collapse.
 
-<a href="https://github.com/user-attachments/assets/545f27d0-1a65-4c33-855a-8f71783c1b27">
-  <img width="400" alt="Implement suggestion button example — shown when a Copilot review has a single suggestion" src="https://github.com/user-attachments/assets/545f27d0-1a65-4c33-855a-8f71783c1b27" />
-</a>
+<details>
+<summary>
+<img width="400" alt="Implement suggestion button example — shown when a Copilot review has a single suggestion" src="https://github.com/user-attachments/assets/545f27d0-1a65-4c33-855a-8f71783c1b27" />
+</summary>
 
-<a href="https://github.com/user-attachments/assets/4dda3f0a-3979-48c6-8cfa-6743c07672df">
-  <img width="400" alt="Implement all suggestions button example — shown when a Copilot review has multiple suggestions" src="https://github.com/user-attachments/assets/4dda3f0a-3979-48c6-8cfa-6743c07672df" />
-</a>
+<img alt="Implement suggestion button — full size" src="https://github.com/user-attachments/assets/545f27d0-1a65-4c33-855a-8f71783c1b27" />
+
+</details>
+
+<details>
+<summary>
+<img width="400" alt="Implement all suggestions button example — shown when a Copilot review has multiple suggestions" src="https://github.com/user-attachments/assets/4dda3f0a-3979-48c6-8cfa-6743c07672df" />
+</summary>
+
+<img alt="Implement all suggestions button — full size" src="https://github.com/user-attachments/assets/4dda3f0a-3979-48c6-8cfa-6743c07672df" />
+
+</details>
 
 ---
 
