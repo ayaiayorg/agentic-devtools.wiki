@@ -65,7 +65,7 @@ For each comment, determine which category applies:
 **Reject with rationale** — the suggestion is subjective, would reduce clarity, conflicts with established codebase conventions, introduces unnecessary complexity, or is factually incorrect. Do NOT make the change.
 
 ### 2.3 Scope guard
-Do not make changes beyond what is suggested in the thread. If you notice an unrelated issue, mention it in a reply but do not fix it.
+Do not make changes beyond what is suggested in the thread. If you notice an unrelated issue, or if a suggestion is valid but out of scope for this PR, create a follow-up GitHub issue capturing the observation and link it in your reply. Do not fix it in this pass.
 
 ### 2.4 Verification
 For every change made, confirm the edit doesn't break surrounding code. If the change is non-trivial, add or update tests to cover the new behavior.
@@ -79,6 +79,7 @@ Each comment must receive a reply in one of these formats:
 - **Implemented**: Brief description of what changed and why.
 - **Partially implemented**: What was changed, what was modified from the original suggestion, and why.
 - **No changes made**: Specific technical reasoning for why the existing code is correct or preferable.
+- **Out of scope — follow-up issue created**: The suggestion is valid but falls outside the scope of this PR. Link to the newly created issue (e.g., `Tracked in #123`).
 
 ---
 
@@ -145,6 +146,7 @@ The auto-generated line flows directly into `, following the full process descri
 | No pre-work on failing checks | ALL failing PR checks are fixed first — regardless of origin (Phase 1) |
 | No conflict detection between suggestions | Cross-suggestion conflicts are flagged before implementation |
 | No scope boundary | Changes are limited to what was suggested — no tangents |
+| No tracking of valid but out-of-scope suggestions | Valid out-of-scope observations get a follow-up issue linked in the reply |
 | No reply structure | Every comment receives a structured reply with rationale |
 | Silent implementation | Documentation gaps are surfaced via inline comments |
 | No post-implementation verification | PR checks are re-verified and fixed until all pass (Phase 3) |
