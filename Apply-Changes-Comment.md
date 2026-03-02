@@ -1,3 +1,5 @@
+# Customizing Copilot Apply Changes Comment
+
 After [Copilot Pull Request Review](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review) generates suggestions, you can click the **Implement suggestion** or **Implement all suggestions** button (depending on whether there is one or multiple suggestions — see [image examples below](#implement-suggestion-or-implement-all-suggestions-button-image-examples)), which generates a comment like this:
 
 ```
