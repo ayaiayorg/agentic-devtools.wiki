@@ -1,3 +1,5 @@
+# Fixing Failing PR Checks with Copilot
+
 When your PR has failing CI checks and you just need Copilot to fix them — no review suggestions to process, no suppressed comments to surface — use this prompt.
 
 > **See also:**
