@@ -1,3 +1,5 @@
+# Handling Suppressed Copilot Review Comments
+
 Sometimes Copilot's pull request review suppresses suggestions due to low confidence. When this happens, you'll see a message like:
 
 > *Additional comments were suppressed because they didn't meet the confidence threshold.*
