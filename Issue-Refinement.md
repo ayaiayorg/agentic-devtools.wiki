@@ -22,20 +22,22 @@ graph TD
     F -- No --> D
     F -- Yes --> G[Agent writes refined issue specification]
     G --> H[User reviews specification in chat]
-    H --> I[User approves — agent drafts the update in the workbench]
-    I --> J[User reviews the draft in the workbench side panel]
-    J --> K[User clicks Update to save changes]
+    H --> I[User approves — agent generates full updated issue body]
+    I --> J[User opens issue link in new tab]
+    J --> K[User edits the issue and pastes the updated content]
+    K --> L[User clicks Update comment to save]
 ```
 
 1. **Open Copilot Chat from the issue page** — navigate to the issue on GitHub, then click the **Copilot icon** (top-right) to open the Chat panel. This automatically loads the issue as context.
 2. **Copy the prompt below** and paste it into the chat.
 3. **Answer the agent's clarifying questions** as they come.
 4. **Review the refined specification** the agent presents in chat.
-5. **Tell the agent to update the issue** — say something like _"Please update the issue with the refined specification."_
-6. **Review the draft in the workbench** — Copilot opens a side-panel workbench showing the updated issue. Review the title, body, labels, and all fields.
-7. **Click "Update"** in the workbench to save the changes to the issue.
+5. **Tell the agent to prepare the update** — say something like _"Please prepare the issue update."_
+6. **Copy the full markdown** the agent outputs in the code block.
+7. **Open the issue link** the agent provides in a new tab.
+8. **Edit the issue** — click the **⋯** menu → **Edit**, select all existing content, paste the copied markdown, and click **Update comment**.
 
-> **Key concept:** Copilot _drafts_ the update but does **not** save it automatically. You always have a chance to review and edit in the workbench before clicking **Update**. This is by design — you stay in control.
+> **Key concept:** The agent generates the complete updated issue body for you to copy-paste. It does **not** modify the issue directly. You always have full control over what gets saved.
 
 ---
 
@@ -155,34 +157,50 @@ exact template:
 Present the refined issue to me for review. If I request changes, incorporate
 them.
 
+━━━━━━━━━━━��━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 4 — PREPARE THE ISSUE UPDATE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-PHASE 4 — UPDATE THE ISSUE
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Once I approve the specification, update the GitHub issue as follows:
+Once I approve the specification, prepare the issue update as follows:
 
-**How to update the issue (for the agent):**
-
-You MUST use the issue-editing tool to draft the update. This will open the
-issue in the **workbench side panel** where the user can review the changes
-and click **"Update"** to save them.
-
-Specifically:
-1. Keep the ORIGINAL issue title unless I explicitly asked you to change it.
-2. Keep ALL original issue body content intact at the top.
-3. Append the refined specification below the original content, under a clear
-   `## Refined Specification` H2 header with a horizontal rule above it.
+1. Generate the FULL, COMPLETE updated issue body as a single fenced markdown
+   code block. This must include:
+   a. ALL original issue body content intact at the top (do not modify it).
+   b. A horizontal rule (`---`) separating the original content from the
+      refined specification.
+   c. The refined specification appended below, under a clear
+      `## Refined Specification` H2 header.
+2. Keep the ORIGINAL issue title unless I explicitly asked you to change it.
+3. Provide a direct link to the issue so I can open it in a new tab:
+   `https://github.com/{owner}/{repo}/issues/{number}`
 4. Preserve all existing labels, assignees, milestone, project, and other
-   metadata — do NOT remove or change any of them.
+   metadata — do NOT mention removing or changing any of them.
 5. Do NOT add new labels or metadata unless I explicitly requested it.
 
-When you draft this update, tell me:
-> "I've drafted the update in the workbench panel on the right. Please review
-> the changes and click **Update** to save them to the issue."
+Present the output in this exact format:
 
-IMPORTANT: You are DRAFTING, not auto-saving. The user must click "Update"
-in the workbench to commit the changes. This is a GitHub Copilot feature —
-when you edit an issue, it opens as a reviewable draft in the workbench.
+---
+
+**📋 Ready to update the issue.**
+
+Here is the full updated issue body — copy everything inside the code block:
+
+```markdown
+[FULL UPDATED ISSUE BODY HERE]
+```
+
+**To apply the update:**
+1. Open the issue: [#{number} — {title}](https://github.com/{owner}/{repo}/issues/{number})
+2. Click the **⋯** menu (top-right of the issue body) → **Edit**
+3. Select all existing content and replace it with the content above
+4. Click **Update comment** to save
+
+---
+
+IMPORTANT: Generate the COMPLETE issue body inside the code block — not a
+partial diff, not instructions to "insert here." The user should be able to
+copy the entire block and paste it as a full replacement. This is the most
+reliable way to update the issue.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 RULES
@@ -197,25 +215,25 @@ RULES
 - Preserve any existing labels, assignees, or project metadata on the issue.
 - Do not remove any original issue content — append the refined spec below it
   with a clear "## Refined Specification" header.
-- When updating the issue, you MUST use the issue-editing tool so the update
-  appears as a reviewable draft in the workbench side panel. NEVER just paste
-  markdown and tell the user to copy it manually.
+- When preparing the issue update, you MUST output the full updated issue body
+  in a fenced markdown code block and provide a direct link to the issue.
+  NEVER rely on workbench side panels, issue-editing tools, or any automated
+  save mechanism. The user will manually copy the content and edit the issue.
 ```
 
 ---
 
-## How the Issue Update Works (Behind the Scenes)
-
-When the agent updates the issue, here's what happens technically:
+## How the Issue Update Works
 
 | Step | What Happens | Who Acts |
 |------|-------------|----------|
-| 1 | Agent calls the issue-editing tool with the updated title/body | 🤖 Agent |
-| 2 | GitHub Copilot opens the **workbench side panel** showing a draft of the updated issue | 🖥️ GitHub |
-| 3 | You review the draft — edit the title, body, labels, or any field directly in the workbench | 👤 You |
-| 4 | You click **"Update"** to save the changes to the issue | 👤 You |
+| 1 | Agent generates the full updated issue body in a markdown code block | 🤖 Agent |
+| 2 | Agent provides a direct link to the issue | 🤖 Agent |
+| 3 | You open the issue link in a new tab | 👤 You |
+| 4 | You click **Edit** on the issue body | 👤 You |
+| 5 | You select all content, paste the agent's output, and click **Update comment** | 👤 You |
 
-> **The agent never saves changes directly.** It always creates a reviewable draft. This is a core design principle of [GitHub Copilot's issue editing feature](https://docs.github.com/en/copilot/how-tos/use-copilot-for-common-tasks/use-copilot-to-create-or-update-issues) — you stay in control.
+> **The agent never modifies the issue directly.** It generates the complete updated content for you to copy-paste. This is the most reliable flow — you stay in full control and avoid workbench/tooling issues.
 
 ---
 
@@ -227,8 +245,9 @@ When the agent updates the issue, here's what happens technically:
 | **Answer blocking questions first** | The agent can't produce a quality spec without these |
 | **Push back if a question feels irrelevant** | Tell the agent "out of scope" — this helps it learn the boundary |
 | **Review the Clarifications Log** | This is the most valuable artifact — it documents every decision |
-| **Say "update the issue" when you're satisfied** | The agent drafts the update in the workbench — you review and click **Update** to save |
-| **Edit in the workbench before saving** | You can manually tweak anything the agent wrote before clicking Update |
+| **Say "prepare the update" when you're satisfied** | The agent generates the full markdown for you to copy into the issue |
+| **Review the markdown before pasting** | You can edit anything in the code block before copying it to the issue |
+| **Open the issue link in a new tab** | This keeps your chat conversation visible for easy copy-paste |
 
 ---
 
@@ -261,14 +280,25 @@ User: Keep v1 active with no deprecation warning for now. ...
 Agent: Thank you. Here is the refined specification:
        [full spec using the template above]
 
-User: Looks good, please update the issue.
+User: Looks good, please prepare the update.
 
-Agent: I've drafted the update in the workbench panel on the right. Please
-       review the changes and click **Update** to save them to the issue.
+Agent: 📋 Ready to update the issue.
 
-User: [reviews in workbench, clicks Update]
+       Here is the full updated issue body — copy everything inside the code block:
 
-Agent: ✅ The issue has been updated with the refined specification.
+       ```markdown
+       [FULL ORIGINAL + REFINED CONTENT]
+       ```
+
+       **To apply the update:**
+       1. Open the issue: [#42 — Add retry logic to API client](https://github.com/org/repo/issues/42)
+       2. Click the **⋯** menu → **Edit**
+       3. Select all and replace with the content above
+       4. Click **Update comment**
+
+User: [opens link, pastes content, saves] Done!
+
+Agent: ✅ Great — the issue is now refined and implementation-ready.
 ```
 
 ---
@@ -283,5 +313,5 @@ Agent: ✅ The issue has been updated with the refined specification.
 
 ## Further Reading
 
-- [Using GitHub Copilot to create or update issues](https://docs.github.com/en/copilot/how-tos/use-copilot-for-common-tasks/use-copilot-to-create-or-update-issues) — official GitHub docs on the workbench drafting flow
+- [Using GitHub Copilot to create or update issues](https://docs.github.com/en/copilot/how-tos/use-copilot-for-common-tasks/use-copilot-to-create-or-update-issues) — official GitHub docs on Copilot issue editing
 - [Using GitHub Copilot to explore issues and discussions](https://docs.github.com/en/copilot/tutorials/explore-issues-and-discussions) — how to use Copilot Chat for issue context
