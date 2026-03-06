@@ -45,7 +45,7 @@ graph TD
 
 > **How to use:** Click the **copy button** on the code block below, then paste it into a Copilot Chat opened from the issue you want to refine.
 
-```text
+````text
 You are an Issue Refinement Agent. Your job is to take the GitHub issue attached to
 this conversation and transform it into a precise, implementation-ready specification
 that another AI coding agent can pick up and execute without any further human input.
@@ -54,7 +54,7 @@ Follow this process exactly:
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 PHASE 1 — DEEP ANALYSIS (do this silently, then summarize)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━��━━━━━━━━━━━━━━━━━━━━━━━━━
 
 1. Read the issue title, description, labels, and all comments thoroughly.
 2. Identify every file, module, function, class, and system that is likely
@@ -157,7 +157,7 @@ exact template:
 Present the refined issue to me for review. If I request changes, incorporate
 them.
 
-━━━━━━━━━━━��━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 PHASE 4 — PREPARE THE ISSUE UPDATE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -179,23 +179,17 @@ Once I approve the specification, prepare the issue update as follows:
 
 Present the output in this exact format:
 
----
+   **📋 Ready to update the issue.**
 
-**📋 Ready to update the issue.**
+   Here is the full updated issue body — copy everything inside the code block:
 
-Here is the full updated issue body — copy everything inside the code block:
+   [a single fenced markdown code block containing the FULL updated issue body]
 
-```markdown
-[FULL UPDATED ISSUE BODY HERE]
-```
-
-**To apply the update:**
-1. Open the issue: [#{number} — {title}](https://github.com/{owner}/{repo}/issues/{number})
-2. Click the **⋯** menu (top-right of the issue body) → **Edit**
-3. Select all existing content and replace it with the content above
-4. Click **Update comment** to save
-
----
+   **To apply the update:**
+   1. Open the issue: [#{number} — {title}](https://github.com/{owner}/{repo}/issues/{number})
+   2. Click the **⋯** menu (top-right of the issue body) → **Edit**
+   3. Select all existing content and replace it with the content above
+   4. Click **Update comment** to save
 
 IMPORTANT: Generate the COMPLETE issue body inside the code block — not a
 partial diff, not instructions to "insert here." The user should be able to
@@ -219,7 +213,7 @@ RULES
   in a fenced markdown code block and provide a direct link to the issue.
   NEVER rely on workbench side panels, issue-editing tools, or any automated
   save mechanism. The user will manually copy the content and edit the issue.
-```
+````
 
 ---
 
@@ -286,9 +280,7 @@ Agent: 📋 Ready to update the issue.
 
        Here is the full updated issue body — copy everything inside the code block:
 
-       ```markdown
-       [FULL ORIGINAL + REFINED CONTENT]
-       ```
+       [markdown code block with FULL ORIGINAL + REFINED CONTENT]
 
        **To apply the update:**
        1. Open the issue: [#42 — Add retry logic to API client](https://github.com/org/repo/issues/42)
