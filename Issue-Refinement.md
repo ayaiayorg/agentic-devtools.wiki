@@ -1,9 +1,3 @@
-
----
-
-## 2. Updated Wiki Page: Issue Refinement
-
-````markdown name=Issue-Refinement.md
 # 🤖 Issue Refinement Agent Prompt
 
 ## Overview
