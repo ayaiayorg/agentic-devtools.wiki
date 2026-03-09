@@ -5,6 +5,7 @@
 This wiki page documents the process for using an AI agent to analyze, clarify, and refine a GitHub issue so that it is **implementation-ready** for another AI agent. The goal is to ensure that every issue assigned to an AI coding agent contains:
 
 - A deep understanding of the problem and its context within the codebase
+- Full awareness of parent/sibling issue context (for sub-issues)
 - All ambiguities surfaced and resolved via Q&A with the issue author
 - A final, structured specification that leaves no room for interpretation
 
@@ -29,7 +30,8 @@ graph LR
 graph TD
     A[Open Copilot Chat from the issue page] --> B[Paste the refinement prompt]
     B --> C[Agent reads issue & codebase]
-    C --> D[Agent asks clarifying questions]
+    C --> C2[Agent reads parent/sibling issues if applicable]
+    C2 --> D[Agent asks clarifying questions]
     D --> E[User answers questions]
     E --> F{All ambiguities resolved?}
     F -- No --> D
@@ -84,13 +86,42 @@ PHASE 1 — DEEP ANALYSIS (do this silently, then summarize)
    a complete mental model of the affected area.
 3. Identify the existing tests, CI configuration, and coding patterns/conventions
    used in the repository that the implementation must adhere to.
-4. Produce a short "Current Understanding" summary (3-8 bullet points) that
+4. CHECK FOR PARENT/SIBLING CONTEXT: Determine if this issue is a sub-issue
+   of a larger parent story.
+   - Look for links to a parent issue in the issue body (e.g., "Part of #XX",
+     "Parent: #XX", a "Context" section linking to another issue, or sub-issue
+     relationships in the GitHub sidebar)
+   - If a parent issue exists, read it thoroughly to understand:
+     a. The overall goal that this sub-issue contributes to
+     b. The full list of sibling sub-issues and their scopes
+     c. The implementation order and where THIS issue falls in the sequence
+     d. Which sibling issues come BEFORE this one — their changes are assumed
+        to already exist in the codebase when this issue is implemented. Read
+        those sibling issues to understand what files they create/modify, what
+        APIs or patterns they introduce, and what conventions they establish
+        that this issue must follow.
+     e. Which sibling issues come AFTER this one — this issue must NOT
+        implement their scope, but SHOULD leave clean extension points where
+        reasonable (e.g., don't hardcode something a later sibling will need
+        to make configurable).
+   - If sibling issues have already been refined (they contain a
+     "## Refined Specification" section), read those specs — they are the
+     most authoritative source of what those siblings will deliver.
+   - If sibling issues have already been IMPLEMENTED (merged PRs), read the
+     actual code changes to understand what now exists in the codebase.
+5. Produce a short "Current Understanding" summary (3-10 bullet points) that
    captures:
    - What the issue is asking for (bug fix, feature, refactor, etc.)
    - Which parts of the codebase are affected
    - What the expected behavior or outcome is
    - Any constraints or dependencies you've discovered
-5. If this issue appears to contain multiple independent behavior changes that
+   - (If sub-issue) Its position in the parent story:
+     "This is sub-issue {N} of {total} under parent #{parent_number}"
+   - (If sub-issue) What preceding siblings deliver that this issue builds on
+   - (If sub-issue) What following siblings cover that this issue must NOT do
+   - (If sub-issue) Any shared interfaces, patterns, or extension points that
+     this issue must align with for sibling compatibility
+6. If this issue appears to contain multiple independent behavior changes that
    warrant separate PRs, flag this immediately and recommend running the
    Issue Breakdown Agent instead of continuing with refinement.
 
@@ -111,6 +142,11 @@ questions. You MUST surface questions for every area where:
 - Test expectations are unclear
 - Performance, security, or scalability implications exist
 - The scope boundary is fuzzy (what is IN vs OUT of scope)
+- (If sub-issue) The boundary between this issue and a sibling is ambiguous
+- (If sub-issue) A preceding sibling's assumed output is unclear and might
+  affect how this issue should be implemented
+- (If sub-issue) This issue might need to set up something for a later
+  sibling and the approach isn't obvious
 
 For each question:
   - State WHY you are asking (what ambiguity it resolves)
@@ -136,6 +172,21 @@ exact template:
 ## Motivation / Context
 <!-- Why this change is needed. Link to any related issues, discussions, or docs -->
 
+## Parent & Sibling Context
+<!-- DELETE this section entirely if this is a standalone issue (not a sub-issue).
+     KEEP and fill in if this issue is part of a parent story. -->
+- **Parent issue**: #{number} — {title}
+- **Position in sequence**: Sub-issue {N} of {total}
+- **Implementation order**: {where this falls, e.g., "3rd — after #A and #B, before #D"}
+- **Preceding sub-issues (assumed complete when this is implemented)**:
+  - #{number} — {title}: {what it delivers that this issue builds on — be
+    specific about files created, APIs introduced, patterns established}
+- **Following sub-issues (must NOT be implemented here)**:
+  - #{number} — {title}: {what it covers — this issue must leave room for it}
+- **Shared interfaces / extension points**: {any APIs, data structures, config
+  patterns, or naming conventions this issue must align with for sibling
+  compatibility. Reference specific file paths and function/class names.}
+
 ## Current Behavior
 <!-- What happens today (for bugs) or what is missing (for features) -->
 
@@ -154,7 +205,11 @@ exact template:
 
 ## Implementation Guidance
 <!-- Step-by-step suggested approach. Reference specific functions, classes,
-     and patterns already in the codebase that should be followed -->
+     and patterns already in the codebase that should be followed.
+     If this is a sub-issue, explicitly note:
+     - What to import/reuse from preceding siblings' work
+     - What patterns to follow for consistency with siblings
+     - What extension points to leave for following siblings -->
 1. ...
 2. ...
 
@@ -167,7 +222,9 @@ exact template:
 - ...
 
 ## Out of Scope
-<!-- Anything explicitly NOT part of this issue to prevent scope creep -->
+<!-- Anything explicitly NOT part of this issue to prevent scope creep.
+     If this is a sub-issue, explicitly list sibling issue scopes here:
+     - "Retry configuration UI — covered by #{sibling}" -->
 - ...
 
 ## Clarifications Log
@@ -230,6 +287,9 @@ RULES
 - If you discover this issue should be split into multiple PRs, STOP
   refinement and direct the user to the Issue Breakdown Agent:
   https://github.com/ayaiayorg/agentic-devtools/wiki/Issue-Breakdown
+- When this issue is a sub-issue, you MUST read the parent and all sibling
+  issues before producing the refined spec. The implementing agent needs to
+  know exactly what siblings deliver and what boundaries to respect.
 - When referencing code, use exact file paths and function/class names.
 - Keep the language precise and unambiguous — the consumer of this spec is
   an AI, not a human skimming.
