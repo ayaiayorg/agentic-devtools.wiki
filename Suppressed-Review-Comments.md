@@ -22,21 +22,22 @@ In this case the **Implement All Suggestions** button either doesn't appear or o
 
 > **Usage:** Paste this into the PR comment box after quoting the review thread. The `>` quoted block above your comment provides the thread context Copilot needs.
 
-```
+```text
 @copilot Re-examine the pull request changes covered by the review thread quoted above. Copilot's original review suppressed some comments due to low confidence. I want you to surface and evaluate ALL potential suggestions — including those that were suppressed — following the full process described below.
 
 ---
 
-## Phase 1: Fix ALL failing PR checks (run once before evaluating suggestions)
+## Phase 1: Fix existing CI failures (targeted approach)
 
-Check the status of all CI/PR checks (build, lint, test, type-check, etc.) on this pull request.
+Review the status of the CI/PR checks already run on this pull request. 
 
-**CRITICAL: Fix EVERY failing check. It does not matter whether the failure was introduced by this PR, by a previous commit on main, or by anyone else. Failing checks block merge. All of them must be fixed. DO NOT skip a fix because you determined it is "pre-existing" or "not attributable to this PR." If it is red, fix it.**
+**CRITICAL: Do NOT run the entire test suite locally (do not run `agdt-test` or `scripts/run-pr-checks.sh`). It takes too long and ties up the agent.**
 
-- Examine the failure logs, identify the root cause, and fix it.
-- Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`) — fix the actual problem.
-- If a fix requires changes that conflict with a suggestion you surface later, flag the conflict when you reach that suggestion.
-- Commit these fixes before moving on. This ensures the PR is in a clean, passing state as your baseline.
+- Examine the existing CI failure logs to identify specific failing tests or missing coverage.
+- Fix the root cause of the failures. Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`).
+- After fixing, run **only** the relevant tests using targeted commands (e.g., `agdt-test-pattern tests/test_file.py::TestClass` or `agdt-test-file --source-file path/to/source.py`).
+- Add tests where coverage was missing and ensure any added or modified code achieves 100% test coverage.
+- Commit these fixes before moving on so the PR is in a clean baseline state.
 
 ---
 
@@ -66,19 +67,19 @@ For each suggestion you surface, indicate your confidence level:
 This helps the author prioritize which suggestions to act on.
 
 ### 2.5 Verification
-For every change you make, confirm the edit doesn't break surrounding code. If the change is non-trivial, add or update tests to cover the new behavior.
+For every change you make, confirm the edit doesn't break surrounding code. Add or update tests to cover the new behavior. Ensure all newly added and modified code has 100% test coverage. **Run only the tests relevant to your changes.** Do not run the full test suite.
 
 ### 2.6 Documentation
 If an implemented suggestion reveals a pattern that future contributors (human or AI) are likely to get wrong, add a clarifying inline comment near the changed code. For broader documentation updates, note them but do not implement them in this pass.
 
 ---
 
-## Phase 3: Re-verify PR checks (run once after all changes are complete)
+## Phase 3: Verify relevant changes and push
 
-Check the CI/PR checks one more time.
-
-- If any checks are failing, fix them. No exceptions — same rule as Phase 1.
-- Continue iterating until all checks pass.
+- Run targeted tests for the files you modified (using `agdt-test-file` or `agdt-test-pattern`).
+- Ensure all targeted tests pass and your modified code maintains 100% coverage.
+- **Do NOT run the full test suite.** Let the automated CI/PR checks handle the full suite validation after you push.
+- Once your targeted tests pass, push your changes.
 
 ---
 
