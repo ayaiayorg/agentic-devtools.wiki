@@ -6,7 +6,7 @@ After [Copilot Pull Request Review](https://docs.github.com/en/copilot/using-git
 @copilot apply changes based on the comments in [this thread](https://github.com/ayaiayorg/agentic-devtools/pull/012#pullrequestreview-0123456789)
 ```
 
-We prefer to replace that default comment with a more rigorous evaluation prompt. The steps below explain how.
+We prefer to replace that default comment with a more rigorous, yet efficient evaluation prompt. The steps below explain how.
 
 ---
 
@@ -32,21 +32,22 @@ The result will be the auto-generated `@copilot apply changes based on the comme
 
 > **Usage:** Copy everything in the code block below and paste it directly after the auto-generated `@copilot apply changes based on the comments in [this thread](...)` line. Do **not** copy that first line — GitHub already inserted it for you.
 
-```
+```text
 , following the full process described below.
 
 ---
 
-## Phase 1: Fix ALL failing PR checks (run once before evaluating suggestions)
+## Phase 1: Fix existing CI failures (targeted approach)
 
-Check the status of all CI/PR checks (build, lint, test, type-check, etc.) on this pull request.
+Review the status of the CI/PR checks already run on this pull request. 
 
-**CRITICAL: Fix EVERY failing check. It does not matter whether the failure was introduced by this PR, by a previous commit on main, or by anyone else. Failing checks block merge. All of them must be fixed. DO NOT skip a fix because you determined it is "pre-existing" or "not attributable to this PR." If it is red, fix it.**
+**CRITICAL: Do NOT run the entire test suite locally (do not run `agdt-test` or `scripts/run-pr-checks.sh`). It takes too long and ties up the agent.**
 
-- Examine the failure logs, identify the root cause, and fix it.
-- Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`) — fix the actual problem.
-- If a fix requires changes that conflict with a suggestion later in this thread, flag the conflict when you reach that suggestion.
-- Commit these fixes before moving on. This ensures the PR is in a clean, passing state as your baseline.
+- Examine the existing CI failure logs to identify specific failing tests or missing coverage.
+- Fix the root cause of the failures. Do not apply superficial workarounds (e.g., disabling a lint rule, skipping a test, adding `# type: ignore`).
+- After fixing, run **only** the relevant tests using targeted commands (e.g., `agdt-test-pattern tests/test_file.py::TestClass` or `agdt-test-file --source-file path/to/source.py`).
+- Add tests where coverage was missing and ensure any added or modified code achieves 100% test coverage.
+- Commit these fixes before moving on so the PR is in a clean baseline state.
 
 ---
 
@@ -70,7 +71,7 @@ For each comment, determine which category applies:
 Do not make changes beyond what is suggested in the thread. If you notice an unrelated issue, or if a suggestion is valid but out of scope for this PR, create a follow-up GitHub issue capturing the observation and link it in your reply. Do not fix it in this pass.
 
 ### 2.4 Verification
-For every change made, confirm the edit doesn't break surrounding code. If the change is non-trivial, add or update tests to cover the new behavior.
+For every change made, confirm the edit doesn't break surrounding code. Add or update tests to cover the new behavior. Ensure all newly added and modified code has 100% test coverage. **Run only the tests relevant to your changes.** Do not run the full test suite.
 
 ### 2.5 Documentation
 If an accepted suggestion reveals a pattern that future contributors (human or AI) are likely to get wrong, add a clarifying inline comment near the changed code. For broader documentation updates, note them in your reply but do not implement them in this pass.
@@ -85,12 +86,12 @@ Each comment must receive a reply in one of these formats:
 
 ---
 
-## Phase 3: Re-verify PR checks (run once after all suggestions are processed)
+## Phase 3: Verify relevant changes and push
 
-Check the CI/PR checks one more time.
-
-- If any checks are failing, fix them. No exceptions — same rule as Phase 1.
-- Continue iterating until all checks pass.
+- Run targeted tests for the files you modified (using `agdt-test-file` or `agdt-test-pattern`).
+- Ensure all targeted tests pass and your modified code maintains 100% coverage.
+- **Do NOT run the full test suite.** Let the automated CI/PR checks handle the full suite validation after you push.
+- Once your targeted tests pass, push your changes.
 
 ---
 
@@ -103,12 +104,12 @@ Check the CI/PR checks one more time.
 
 After pasting, the full comment in the GitHub text box should read as one continuous block:
 
-```
+```text
 @copilot apply changes based on the comments in [this thread](<actual-link>), following the full process described below.
 
 ---
 
-## Phase 1: Fix ALL failing PR checks (run once before evaluating suggestions)
+## Phase 1: Fix existing CI failures (targeted approach)
 ...
 ```
 
@@ -145,13 +146,14 @@ The auto-generated line flows directly into `, following the full process descri
 | Default behavior | Customized behavior |
 |-----------------|---------------------|
 | Copilot applies all suggestions without evaluation | Each suggestion is individually evaluated against three categories |
-| No pre-work on failing checks | ALL failing PR checks are fixed first — regardless of origin (Phase 1) |
+| No pre-work on failing checks | Existing failing PR checks are fixed based on CI logs (Phase 1) |
+| Inefficient full-suite testing | AI explicitly targets only relevant tests (`agdt-test-file` / `agdt-test-pattern`) and enforces 100% coverage on modified code to save time |
 | No conflict detection between suggestions | Cross-suggestion conflicts are flagged before implementation |
 | No scope boundary | Changes are limited to what was suggested — no tangents |
 | No tracking of valid but out-of-scope suggestions | Valid out-of-scope observations get a follow-up issue linked in the reply |
 | No reply structure | Every comment receives a structured reply with rationale |
 | Silent implementation | Documentation gaps are surfaced via inline comments |
-| No post-implementation verification | PR checks are re-verified and fixed until all pass (Phase 3) |
+| No post-implementation verification | Target tests and coverage are verified locally, leaving full-suite runs to CI (Phase 3) |
 
 ---
 
@@ -159,7 +161,7 @@ The auto-generated line flows directly into `, following the full process descri
 
 As of February 2026, clicking **Implement suggestion** or **Implement all suggestions** produces exactly:
 
-```
+```text
 @copilot apply changes based on the comments in [this thread](<review-url>)
 ```
 
