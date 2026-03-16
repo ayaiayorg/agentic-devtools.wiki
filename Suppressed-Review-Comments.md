@@ -12,18 +12,22 @@ In this case the **Implement All Suggestions** button either doesn't appear or o
 
 ## How to Trigger It
 
-1. Go to the Copilot review summary comment on your PR
-2. Click **Quote reply** on the review thread that contains the suppressed comments
-3. Replace the quoted text with the prompt template below, keeping the quoted thread reference intact
+1. Go to the Copilot review summary comment on your PR.
+2. Click **Quote reply** on the review thread that contains the suppressed comments.
+3. Paste the prompt template below into the comment box *below* the automatically generated quoted text. **Do not replace or delete the quoted text.**
+4. Click the **three-dot menu** (`...`) on that same review thread, and select **Copy link**.
+5. Replace the `[Paste thread link here]` placeholder in your pasted prompt with the link you just copied.
 
 ---
 
 ## The Prompt (ready to copy)
 
-> **Usage:** Paste this into the PR comment box after quoting the review thread. The `>` quoted block above your comment provides the thread context Copilot needs.
+> **Usage:** Paste this into the PR comment box below the automatically generated quote from the review thread. The `>` quoted block above your comment provides the thread context Copilot needs. Don't forget to paste your thread link at the end of the first paragraph!
 
 ```text
-@copilot Re-examine the pull request changes covered by the review thread quoted above. Copilot's original review suppressed some comments due to low confidence. I want you to surface and evaluate ALL potential suggestions — including those that were suppressed — following the full process described below.
+@copilot Re-examine the pull request changes covered by the review thread quoted above and linked here: [Paste thread link here]. 
+
+Copilot's original review suppressed some comments due to low confidence. I want you to surface and evaluate ALL potential suggestions — including BOTH the original visible comments and those that were suppressed — following the full process described below.
 
 ---
 
@@ -47,7 +51,7 @@ Review the status of the CI/PR checks already run on this pull request.
 Read the surrounding code context thoroughly. Understand the author's intent, the module's conventions, and how the code fits into the broader architecture.
 
 ### 2.2 Per-file evaluation
-Review every file in the PR diff covered by this review thread. For each potential improvement you identify — whether it was originally suppressed or not — determine which category applies:
+Review every file in the PR diff covered by this review thread. For each potential improvement you identify — whether it was originally visible or suppressed — determine which category applies:
 
 **Suggest and implement** — the change fixes a genuine bug, improves correctness, strengthens type safety, or meaningfully improves readability/maintainability without introducing risk. Make the change.
 
@@ -109,8 +113,8 @@ After all phases are complete, provide a summary in this format:
 | Scenario | Which prompt to use |
 |----------|-------------------|
 | All suggestions visible, **Implement All Suggestions** button available | [Customizing Copilot Apply Changes Comment](Customizing-Copilot-Apply-Changes-Comment) |
-| Some or all suggestions suppressed due to low confidence | **This page** (quote the review thread + paste prompt above) |
-| Mix of visible and suppressed suggestions | Use the standard prompt for visible suggestions first, then this prompt for the suppressed ones |
+| Some or all suggestions suppressed due to low confidence | **This page** (copy the thread link + quote reply + paste prompt above) |
+| Mix of visible and suppressed suggestions | **This page** (ensures AI evaluates both the visible and suppressed comments together) |
 | Only PR checks are failing, no review suggestions to process | [Fixing Failing PR Checks with Copilot](Fixing-Failing-PR-Checks-with-Copilot) |
 
 ---
@@ -119,8 +123,8 @@ After all phases are complete, provide a summary in this format:
 
 | Standard prompt | This prompt |
 |----------------|-------------|
-| Evaluates **existing** visible suggestions | Asks Copilot to **generate and surface** suggestions it previously withheld |
+| Evaluates **existing** visible suggestions | Asks Copilot to **generate and surface** suggestions it previously withheld alongside visible ones |
 | Three categories: accept / partially accept / reject | Three categories: suggest & implement / suggest & flag / skip |
 | No confidence indicators | Includes 🟢🟡🔴 confidence levels for transparency |
 | Per-comment replies | Summary table organized by file |
-| Assumes thread link from button | Requires manual quote-reply of the review thread |
+| Assumes thread link from button | Requires manual copy of the thread link and a quote-reply |
