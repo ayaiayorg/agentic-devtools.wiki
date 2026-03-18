@@ -7,6 +7,9 @@ please add tests to get the coverage back up to 100%. verify your work by runnin
 ***
 
 
+***
+
+
 ## Test failures and coverage failure:
 
 ```
@@ -24,6 +27,8 @@ please fix the test errors and add tests to get the coverage back up to 100%. ve
 
 * _**add issue number after `#`**_
 * _**add link to job from session that failed at the end, after `:`**_
+
+***
 
 ## Transitioning from PR reviewer to contibutor to apply own suggestions:
 
