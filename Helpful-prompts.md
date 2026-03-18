@@ -23,4 +23,4 @@ please fix the test errors and add tests to get the coverage back up to 100%. ve
 ```
 
 * _**add issue number after `#`**_
-* _**add link to job from session that failed at the end, after `:`.**_
+* _**add link to job from session that failed at the end, after `:`**_
