@@ -3,7 +3,7 @@ Just coverage:
 please add tests to get the coverage back up to 100%. verify your work by running ONLY the tests you add.  The defined PR checks will handle ensuring that the entire test suite runs (and is green) after you push.  Once you have made your changes, amend and push the changes by using agdt-save-work using the --commit-message paramter (this overwrites the commit message, so make sure to use a message that encompass the entirety of the changes on the commit - post amend - use the current message as a starting point and add to it if necessary). The coverage failure message is below:
 ```
 
-test failures and coverage
+test failures and coverage:
 ```
 please fix the test errors and add tests to get the coverage back up to 100%. verify your work by running ONLY the tests you add or modify.  The defined PR checks will handle ensuring that the entire tests suite runs after you push.  Once you have made you changes, amend and push the changes by using agdt-save-work using the --commit-message paramter (this overwrites the commit message, so make sure to use a message that encompass the entirety of the changes on the commit - post amend - use the current message as a starting point and add to it if necessary). The test failure message is below:
 ```
