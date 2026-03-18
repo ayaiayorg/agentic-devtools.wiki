@@ -7,3 +7,8 @@ test failures and coverage:
 ```
 please fix the test errors and add tests to get the coverage back up to 100%. verify your work by running ONLY the tests you add or modify.  The defined PR checks will handle ensuring that the entire tests suite runs after you push.  Once you have made you changes, amend and push the changes by using agdt-save-work using the --commit-message paramter (this overwrites the commit message, so make sure to use a message that encompass the entirety of the changes on the commit - post amend - use the current message as a starting point and add to it if necessary). The test failure message is below:
 ```
+
+```
+@copilot - please continue working on the issue (# ) that this pr was opened for, the previous session working on this was cut short due to a rate limit error here: 
+```
+add issue number after # between and add link to job from session that failed at the end.
