@@ -22,4 +22,5 @@ please fix the test errors and add tests to get the coverage back up to 100%. ve
 @copilot - please continue working on the issue (# ) that this pr was opened for, the previous session working on this was cut short due to a rate limit error here: 
 ```
 
-_**add issue number after # between and add link to job from session that failed at the end.**_
+* _**add issue number after `#`**_
+* _**add link to job from session that failed at the end, after `:`.**_
