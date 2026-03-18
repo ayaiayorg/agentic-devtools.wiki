@@ -24,3 +24,9 @@ please fix the test errors and add tests to get the coverage back up to 100%. ve
 
 * _**add issue number after `#`**_
 * _**add link to job from session that failed at the end, after `:`**_
+
+## Transitioning from PR reviewer to contibutor to apply own suggestions:
+
+```
+please transition from reviewer to contributor and do the following: 1. make the changes you requested (even minor/non blocking ones if you think they improve the quality of the code changes in the pr) 2. amend them into the commit, updating the message if necessary 3. push --force-with-lease the changes 4. give me a recap of what was done
+```
