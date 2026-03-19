@@ -35,3 +35,9 @@ please fix the test errors and add tests to get the coverage back up to 100%. ve
 ```
 please transition from reviewer to contributor and do the following: 1. make the changes you requested (even minor/non blocking ones if you think they improve the quality of the code changes in the pr) 2. amend them into the commit, updating the message if necessary 3. push --force-with-lease the changes 4. give me a recap of what was done
 ```
+
+## Use `agdt-save-work` properly after making changes:
+
+```
+Once you have made you changes, amend and push the changes by using agdt-save-work using the --commit-message paramter (this overwrites the commit message, so make sure to use a message that encompass the entirety of the changes on the commit - post amend - use the current message as a starting point and add to it if necessary). 
+```
