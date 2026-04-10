@@ -11,7 +11,7 @@ but for all of the files included in the last commit
 3. if any issues were fixed in step 2, rerun the markdownlint-cli2 --no-globs... command for all of the files included in the last commit
 4. repeat steps 1-3 until step 3 shows no issues
 5. amend the changes (if there are any) into the last commit without changing the message
-6. push --force-with-lease when that is done
+6. run push --force-with-lease
 ```
 
 ## Install markdown linter globally so it can be used locally on specific files like is shown below (VPN has to be turned off)
