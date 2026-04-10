@@ -1,4 +1,4 @@
-## Install markdown linter globally so it can be used locally on specific files like is shown below
+## Install markdown linter globally so it can be used locally on specific files like is shown below (VPN has to be turned off)
 
 ```
 npm install -g markdownlint-cli2
