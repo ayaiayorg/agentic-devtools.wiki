@@ -1,3 +1,15 @@
+## Create worktree for PR Merge Manager
+
+```
+create me a worktree at the location C:\repos\PRXXXX-GHXXXX with a new local branch created from the origin/xxxxx branch (give it the same name locally, but obviously without the origin/ part) and open a new vs code window in that worktree
+```
+
+## Create worktree for Autonomous Issue Refinement
+
+```
+create me a worktree at the location C:\repos\GHXXXX with a new local branch based on origin/main with the name copilot/gh-xxxx-autonomous-refinement and open a new vs code window in that worktree
+```
+
 ## Coverage failure only:
 
 ```
