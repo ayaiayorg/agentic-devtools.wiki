@@ -9,7 +9,7 @@ but for all of the files included in the last commit
 
 2. fix any issues (if there are any)
 3. if any issues were fixed in step 2, rerun the markdownlint-cli2 --no-globs... command for all of the files included in the last commit
-4. repeat steps 1-3 until step 3 shows no issue
+4. repeat steps 1-3 until step 3 shows no issues
 5. amend the changes (if there are any) into the last commit without changing the message
 6. push --force-with-lease when that is done
 ```
