@@ -1,3 +1,15 @@
+## Install markdown linter globally so it can be used locally on specific files like is shown below
+
+```
+npm install -g markdownlint-cli2
+``` 
+
+## Run markdown linter locally on specific files after installing globally via command above
+
+```
+markdownlint-cli2 --no-globs "README.md" "CHANGELOG.md" "docs/README.md"
+``` 
+
 ## Create worktree for PR Merge Manager
 
 ```
