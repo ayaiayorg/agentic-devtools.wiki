@@ -1,3 +1,13 @@
+## Fix linting issues
+
+```
+run the following command:
+
+markdownlint-cli2 --no-globs "README.md" "CHANGELOG.md" "docs/README.md"
+
+but for all of the files included in the last commit, fix any issues, amend them into the last commit without changing the message, and then run push --force-with-lease when that is done
+```
+
 ## Install markdown linter globally so it can be used locally on specific files like is shown below (VPN has to be turned off)
 
 ```
