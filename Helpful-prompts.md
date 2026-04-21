@@ -1,3 +1,21 @@
+## Customized PR Merge Manager for md Heavy PRs
+
+```
+/agdt.pr-merge-manager https://github.com/ayaiayorg/agentic-devtools/pull/{{prId}}
+
+max iterations 49
+
+use rebase merge strategy
+
+and instruct #file:agdt.address-copilot-review.agent.md subagents to ensure that the markdown lint pr review check will still pass after their changes have been pushed by running:
+
+markdownlint-cli2 --no-globs "File-1.md" "File-2.md" "docs/File-3.md"
+
+but for all of the md files included in the last commit + any additional md files in their local changes.
+
+This should be done before running agdt-git-save-work or amending the commit, or pushing any changes.
+```
+
 ## Fix linting issues
 
 ```
