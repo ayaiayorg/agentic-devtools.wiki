@@ -16,6 +16,20 @@ but for all of the md files included in the last commit + any additional md file
 This should be done before running agdt-git-save-work or amending the commit, or pushing any changes.
 ```
 
+## Customized Copilot Review Addresser for `.md` Heavy PRs
+
+```
+/agdt.address-copilot-review {{prReviewCommentLink}}
+
+but instead of running tests just ensure that the markdown lint pr review check will still pass after your changes have been pushed by running:
+
+markdownlint-cli2 --no-globs "File-1.md" "File-2.md" "docs/File-3.md"
+
+but for all of the md files included in the last commit + any additional md files in your local changes.
+
+This should be done before running agdt-git-save-work or amending the commit, or pushing any changes.
+```
+
 ## Fix linting issues
 
 ```
