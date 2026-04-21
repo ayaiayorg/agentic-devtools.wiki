@@ -7,7 +7,7 @@ max iterations 49
 
 use rebase merge strategy
 
-and instruct #file:agdt.address-copilot-review.agent.md subagents to ensure that the markdown lint pr review check will still pass after their changes have been pushed by running:
+and instruct #file:agdt.address-copilot-review.agent.md subagents to skip running tests and instead ensure that the markdown lint pr review check will still pass after their changes have been pushed by running:
 
 markdownlint-cli2 --no-globs "File-1.md" "File-2.md" "docs/File-3.md"
 
