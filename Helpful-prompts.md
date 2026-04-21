@@ -1,4 +1,4 @@
-## Customized PR Merge Manager for md Heavy PRs
+## Customized PR Merge Manager for `.md` Heavy PRs
 
 ```
 /agdt.pr-merge-manager https://github.com/ayaiayorg/agentic-devtools/pull/{{prId}}
