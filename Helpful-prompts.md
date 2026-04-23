@@ -32,7 +32,42 @@ This should be done before running agdt-git-save-work or amending the commit, or
 
 ## PR Comment correcter step (after agdt-initiate-pull-request-review-workflow has completed) when some comments didn't get updated correctly
 ```
-please resubmit all file reviews as a batch (including files that weren't reviewed as a part of the review of the latest commit hash - in that case just use the review from the most recent commit hash (latest pr iteration) where the file was reviewed), many of the file level comments weren't updated successfully, the overall pr summary shows unreviewed files and status in progress, and the review session comment still shows new review (should show completed).  Please try to fix this by resubmitting all of the file reviews as a batch first, and then verify by retrieving all of the agentic-devtools pr comments after it is complete and verifying they look correct.  If any comments still don't look correct, then write a script that imports the patch comment function which agentic-devtools uses internally to update pr comments and use that to correct any comments that still do not look correct. 
+Please make sure that all agentic-devtools generated comments look correct and fix them if they don't.  First, retrieve all agentic-devtools generated threads/comments and evaluate which ones do not look correct.  In particular look for the following:
+ 
+- File Review Summary threads/comments which have a status or Model Review Progress verdict of In Progress, Unreviewed, or Awaiting Review, this should never be the case at the end of a PR review, File Review Summary threads/comments should all have statuses and Model Review Progress verdicts of either Approved or Needs Work.
+- For the Overall PR Review Summary please ensure the same thing, no files should be left in one of the following categories: In Progress, Unreviewed, or Awaiting Review, all should be in either Approved or Needs Work.  Also for the Overall PR Review Summary ensure that it has a valid Review Narrative, it should never be: 
+
+Awaiting review... 
+
+at the end of a PR Review.
+
+Also ensure that the Overall PR Review Summary only contains files that were actually reviewed as a part of this review session. Other files should not be contained within the Overall PR Review Summary.
+
+- Finally, please ensure that the Review Session comment for the reviewed commit within the Review Activity Log starts with something like: 
+
+### Review Session — ✅ Completed
+
+and not something like: 
+
+Review Session — 🔀 New Commit
+
+and also ensure that the Review Session comment for the reviewed commit within the Review Activity Log ends with something like:
+
+Review completed. All 12 files reviewed (11 approved, 1 needs work).
+
+and not something like:
+
+Initial scaffolding and review started.
+
+or:
+
+New commit detected. Incremental re-scaffolding: 3 new, 0 modified, 1 deleted, 0 unchanged files.
+
+After retreiving all of the PR threads/comments and filtering them to the agentic-devtools generated comments which do not look correct, do the following:
+1. Resubmit all file reviews as a batch which is the most stable and efficient method (often single file approvals submitted in parallel do not work correctly and submitting them sequentially is unecessarily slow)
+2. When that has completed, re-retreive all of the PR threads/comments and filter them to the agentic-devtools generated comments which do not look correct
+3. If there are none left, good, you are done! If there are some remaining, then use the following approach: Save the current content of each incorrect agentic-devtools thread/comment to an .md file in a .gitignored location and then adjust the content of each agentic-devtools thread/comment .md file so it is correct. Then write a script that imports the patch comment function which agentic-devtools uses internally to update pr comments and use that with the content in the corrected agentic-devtools thread/comment .md files to correct any comments that still did not look correct upon the last retrieval. 
+4. If any comments needed to be patched go back to step 2 (re-retreive and filtering all of the PR threads/comments)
 ```
 
 ## Fix linting issues
