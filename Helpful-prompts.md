@@ -30,6 +30,15 @@ but for all of the md files included in the last commit + any additional md file
 This should be done before running agdt-git-save-work or amending the commit, or pushing any changes.
 ```
 
+## PR Comment correcter step (after agdt-initiate-pull-request-review-workflow has completed) when some comments didn't get updated correctly
+```
+please resubmit all file reviews as a batch, many of the file level comments weren't updated successfully, the overall pr summary shows unreviewed files and status in progress, and the review session comment still shows new review (should show completed).  Please try to
+fix this by resubmitting all of the file reviews as a batch first, and then verify by retrieving all of the agentic-devtools pr comments
+after it is complete and verifying they look correct.  If they still don't look correct, then write a script that imports the patch
+comment function which agentic-devtools uses internally to update pr comments and use that to correct any comments that still do not
+look correct. 
+```
+
 ## Fix linting issues
 
 ```
