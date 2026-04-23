@@ -67,7 +67,7 @@ After retreiving all of the PR threads/comments and filtering them to the agenti
 1. Resubmit all file reviews as a batch which is the most stable and efficient method (often single file approvals submitted in parallel do not work correctly and submitting them sequentially is unecessarily slow)
 2. When that has completed, re-retreive all of the PR threads/comments and filter them to the agentic-devtools generated comments which do not look correct
 3. If there are none left, good, you are done! If there are some remaining, then use the following approach: Save the current content of each incorrect agentic-devtools thread/comment to an .md file in a .gitignored location and then adjust the content of each agentic-devtools thread/comment .md file so it is correct. Then write a script that imports the patch comment function which agentic-devtools uses internally to update pr comments and use that with the content in the corrected agentic-devtools thread/comment .md files to correct any comments that still did not look correct upon the last retrieval. 
-4. If any comments needed to be patched go back to step 2 (re-retreive and filtering all of the PR threads/comments)
+4. If any comments needed to be patched go back to step 2 (re-retreiving and filtering all of the PR threads/comments)
 ```
 
 ## Fix linting issues
