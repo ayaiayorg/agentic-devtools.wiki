@@ -70,6 +70,12 @@ After retreiving all of the PR threads/comments and filtering them to the agenti
 4. If any comments needed to be patched go back to step 2 (re-retreiving and filtering all of the PR threads/comments)
 ```
 
+## Additional prompt for speckit.implement Agent to ensure it gets off on the right track
+
+```
+use the specs within the ~/specs/{{specFolder}} folder ({{specFolderUrl}}) to guide your implementation
+```
+
 ## Fix linting issues
 
 ```
