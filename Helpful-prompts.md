@@ -24,7 +24,65 @@ max iterations 49
 
 use rebase merge strategy
 
-and instruct #file:agdt.address-copilot-review.agent.md subagents to only run tests related to the changes in the pr and ensure all files in the pr have 100% coverage before running agdt-git-save-work or amending the commit, or pushing any changes.  If you could develop a plan for the subagents to do so and give it to them prepared so each #file:agdt.address-copilot-review.agent.md subagent doesn't need to do that work themself that would be for the best.
+## Subagent Testing & Coverage Plan
+
+Instruct each #file:agdt.address-copilot-review.agent.md subagent to follow this **exact procedure** before running `agdt-git-save-work` or amending/pushing any changes. Do NOT skip or abbreviate these steps.
+
+### Step 1: Get the list of changed source files in this PR
+
+Run this command to list all Python source files changed in the PR (excluding tests, configs, docs):
+
+```bash
+git diff --name-only origin/main -- 'agentic_devtools/**/*.py' | grep -v __pycache__
+```
+
+Save this list — these are the **source files under test**.
+
+### Step 2: For each changed source file, run targeted tests with coverage
+
+For each file from Step 1 (e.g., `agentic_devtools/cli/git/core.py`):
+
+1. **Determine the test path.** Check both layouts:
+   - **1:1:1 layout (preferred):** `tests/unit/<mirror-of-source-path>/` — e.g., `agentic_devtools/cli/git/core.py` → `tests/unit/cli/git/core/`
+   - **Legacy flat layout:** `tests/test_<module>.py` — e.g., `agentic_devtools/state.py` → `tests/test_state.py`
+
+2. **Run tests with per-file coverage using `agdt-test-pattern`** (synchronous, so you see results immediately):
+
+   ```bash
+   # Convert source path to module: agentic_devtools/cli/git/core.py → agentic_devtools.cli.git.core
+   SOURCE_MODULE="agentic_devtools.cli.git.core"
+   TEST_PATH="tests/unit/cli/git/core/"
+
+   python -m pytest "$TEST_PATH" -v --tb=short \
+     -o addopts= \
+     --cov="$SOURCE_MODULE" \
+     --cov-branch \
+     --cov-report=term-missing \
+     --cov-fail-under=100
+   ```
+
+   Repeat for each changed source file, substituting the correct `SOURCE_MODULE` and `TEST_PATH`.
+
+3. **If `agdt-test-file` works for the file** (i.e., a legacy `tests/test_<module>.py` exists), you may use it instead:
+
+   ```bash
+   agdt-test-file --source-file agentic_devtools/state.py
+   agdt-task-wait
+   ```
+
+### Step 3: Interpret results and fix coverage gaps
+
+- If any file shows **< 100% coverage**, the `term-missing` report will print the exact **line numbers missing coverage** (e.g., `Missing: 42-45, 78`).
+- Write tests to cover those specific lines **before** proceeding.
+- Re-run the coverage command from Step 2 for that file to confirm 100%.
+
+### Step 4: Only after ALL changed files show 100% coverage
+
+Run `agdt-git-save-work` to commit/amend and push.
+
+### Summary of the rule
+
+**No push until every `agentic_devtools/**/*.py` file in the PR diff has 100% branch coverage with `--cov-fail-under=100` passing.**
 ```
 
 ## Customized Copilot Review Addresser for `.md` Heavy PRs
