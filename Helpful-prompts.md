@@ -17,7 +17,7 @@ This should be done before running agdt-git-save-work or amending the commit, or
 ```
 
 ## Customized PR Merge Manager for python Heavy PRs
-```
+````
 /agdt.pr-merge-manager https://github.com/ayaiayorg/agentic-devtools/pull/{{prId}}
 
 max iterations 49
@@ -97,7 +97,7 @@ markdownlint-cli2 --no-globs "File-1.md" "File-2.md" "docs/File-3.md"
 but for all of the md files included in the last commit + any additional md files in your local changes.
 
 This should be done before running agdt-git-save-work or amending the commit, or pushing any changes.
-```
+````
 
 ## PR Comment correcter step (after agdt-initiate-pull-request-review-workflow has completed) when some comments didn't get updated correctly
 ```
