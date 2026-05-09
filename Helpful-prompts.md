@@ -16,6 +16,17 @@ but for all of the md files included in the last commit + any additional md file
 This should be done before running agdt-git-save-work or amending the commit, or pushing any changes.
 ```
 
+## Customized PR Merge Manager for python Heavy PRs
+```
+/agdt.pr-merge-manager https://github.com/ayaiayorg/agentic-devtools/pull/{{prId}}
+
+max iterations 49
+
+use rebase merge strategy
+
+and instruct #file:agdt.address-copilot-review.agent.md subagents to only run tests related to the changes in the pr and ensure all files in the pr have 100% coverage before running agdt-git-save-work or amending the commit, or pushing any changes.  If you could develop a plan for the subagents to do so and give it to them prepared so each #file:agdt.address-copilot-review.agent.md subagent doesn't need to do that work themself that would be for the best.
+```
+
 ## Customized Copilot Review Addresser for `.md` Heavy PRs
 
 ```
