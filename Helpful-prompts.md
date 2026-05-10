@@ -83,7 +83,7 @@ Run `agdt-git-save-work` to commit/amend and push.
 ### Summary of the rule
 
 **No push until every `agentic_devtools/**/*.py` file in the PR diff has 100% branch coverage with `--cov-fail-under=100` passing.**
-```
+````
 
 ## Customized Copilot Review Addresser for `.md` Heavy PRs
 
@@ -97,7 +97,7 @@ markdownlint-cli2 --no-globs "File-1.md" "File-2.md" "docs/File-3.md"
 but for all of the md files included in the last commit + any additional md files in your local changes.
 
 This should be done before running agdt-git-save-work or amending the commit, or pushing any changes.
-````
+```
 
 ## PR Comment correcter step (after agdt-initiate-pull-request-review-workflow has completed) when some comments didn't get updated correctly
 ```
