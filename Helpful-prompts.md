@@ -224,7 +224,7 @@ please fix the test errors and add tests to get the coverage back up to 100%. ve
 ## Transitioning from PR reviewer to contibutor to apply own suggestions:
 
 ```
-please transition from reviewer to contributor and do the following: 1. make the changes you requested (even minor/non blocking ones if you think they improve the quality of the code changes in the pr) 2. amend the changes into the last commit, updating the message if appropriate 3. rebase onto origin/main 4. run push --force-with-lease 5. give me a recap of what was done
+please transition from reviewer to contributor and do the following: 1. make the changes you requested (even minor/non blocking ones if you think they improve the quality of the code changes in the pr) 2. amend the changes into the last commit, updating the message if appropriate 3. rebase onto origin/main 4. run push --force-with-lease 5. reply to all unresolved theads/comments explaining how they were addressed 6. resolve all unresolved threads/comments 7. give me a recap of what was done
 ```
 
 ***
