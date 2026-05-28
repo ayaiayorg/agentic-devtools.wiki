@@ -26,7 +26,17 @@ use rebase merge strategy
 
 ## Subagent Testing & Coverage Plan
 
-Instruct each #file:agdt.address-copilot-review.agent.md subagent to follow this **exact procedure** before running `agdt-git-save-work` or amending/pushing any changes. Do NOT skip or abbreviate these steps.
+Instruct each #file:agdt.address-copilot-review.agent.md  subagent to follow this **exact procedure** before running `agdt-git-save-work` or amending/pushing any changes. Do NOT skip or abbreviate these steps:
+
+#file:subagent.md
+````
+
+add this file to `~\.agdt-temp\subagent.md`:
+
+````
+# Subagent Testing & Coverage Plan
+
+## Steps
 
 ### Step 1: Get the list of changed source files in this PR
 
@@ -83,6 +93,7 @@ Run `agdt-git-save-work` to commit/amend and push.
 ### Summary of the rule
 
 **No push until every `agentic_devtools/**/*.py` file in the PR diff has 100% branch coverage with `--cov-fail-under=100` passing.**
+
 ````
 
 ## Customized Copilot Review Addresser for `.md` Heavy PRs
