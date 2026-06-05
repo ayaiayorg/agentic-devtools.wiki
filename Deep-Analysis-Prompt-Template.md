@@ -8,7 +8,7 @@ Replace `{{SITUATION}}` with your description of what happened, what you observe
 
 ## Template
 
-```text
+````text
 ## Situation
 
 {{SITUATION}}
@@ -87,7 +87,7 @@ Present your final analysis as:
 2. **Root Causes** (ranked list with evidence and classification)
 3. **Solution Plan** (prioritized, with effort estimates and prevention mechanisms)
 4. **Confidence & Caveats** (what you're confident about, what remains uncertain, what would change your conclusions)
-```
+````
 
 ---
 
